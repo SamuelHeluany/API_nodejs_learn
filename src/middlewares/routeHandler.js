@@ -9,7 +9,7 @@ export function routeHandler(req,res) {
 
     if(route) {
         // se o metodo e o path estiverem ok, ele executa o controller
-        return route.controller(req,res)
+        return route.controller({ req, res })
     }
 
     // Se não, retorna erro 404 NOT FOUND
