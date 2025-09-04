@@ -2,8 +2,8 @@ export async function jsonHandler(req,res) {
     // cria array de buffers
     const buffers = []
     // Pega cada pedaço e insere dentro do array buffers
-    for await (const chunk of request) { 
-        buffers.push = (chunk)
+    for await (const chunk of req) { 
+        buffers.push(chunk)
     }
 
     try {
