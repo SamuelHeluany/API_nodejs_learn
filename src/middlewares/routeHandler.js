@@ -13,5 +13,5 @@ export function routeHandler(req,res) {
     }
 
     // Se não, retorna erro 404 NOT FOUND
-    return res.writeHead(404).end("Not found!")
+    return res.writeHead(404).end()
 }
