@@ -41,7 +41,5 @@ export class Database {
         }
         // passa o perist para persistir e salvar os dados que cadastrou
         this.#persist()
-        // tambem pode retornar os dados que foram inseridos
-        return data
     }
 }

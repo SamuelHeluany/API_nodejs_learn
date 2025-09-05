@@ -2,7 +2,8 @@
 import { randomUUID } from "node:crypto"
 
 // Entre chaves pode passar os parametros em qualquer ordem
-export function create({ req, res}) {
+// ** DEPOIS DE CRIAR O dabase.js **, passa o database para a função
+export function create({ req, res, database}) {
     // desestrutura a requsição do body
     const { equipament, description, user_name } = req.body
 
@@ -17,5 +18,8 @@ export function create({ req, res}) {
         created_at: new Date(),
         updated_at: new Date(),
     }
-    return res.end(JSON.stringify(ticket))
+    // Aqui insere no database, passando o nome da tabela e o ticket
+    database.insert("tickets", ticket)
+    // resposta com cod 201
+    return res.writeHead(201).end(JSON.stringify(ticket))
 }   
