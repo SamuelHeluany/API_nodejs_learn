@@ -1,4 +1,8 @@
 import { routes } from "../routes/index.js";
+import { Database } from "../database/database.js";
+
+// database instanciado para que todas as rotas usem a mesma ref e mesma instancia
+const database = new Database()
 
 export function routeHandler(req,res) {
     // Usa o routes para percorrer com o find para encontrar a rota
@@ -9,9 +13,12 @@ export function routeHandler(req,res) {
 
     if(route) {
         // se o metodo e o path estiverem ok, ele executa o controller
-        return route.controller({ req, res })
+        // ** DEPOIS DE CRIAR O ARQUIVO database.js **
+        // adicionar o database tambem no controller
+        return route.controller({ req, res, database })
     }
 
     // Se não, retorna erro 404 NOT FOUND
     return res.writeHead(404).end()
 }
+

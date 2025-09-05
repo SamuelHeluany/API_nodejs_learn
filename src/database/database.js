@@ -26,4 +26,22 @@ export class Database {
     #persist() {
         fs.writeFile(DATABASE_PATH, JSON.stringify(this.#database))
     }
+    // o insert recebe a tabela e os dados que vão ser inseridos
+    insert(table, data) { 
+        // usa o metodo isArray(se é array) e verifica se existe a tabela
+        // dentro do database, ele devolve verdadeiro
+        if(Array.isArray(this.#database[table])) {
+            // ele insere os dados(data) dentro da tabela que está dentro
+            // do database
+            this.#database[table].push(data)
+        } else {
+            // Se não existe nada dentro do db, passa o data pra tabela 
+            // porque será o primeiro e único dado passado a tabela do db
+            this.#database[table] = [data]
+        }
+        // passa o perist para persistir e salvar os dados que cadastrou
+        this.#persist()
+        // tambem pode retornar os dados que foram inseridos
+        return data
+    }
 }
