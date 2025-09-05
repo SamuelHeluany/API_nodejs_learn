@@ -1,1 +1,22 @@
-{}
+{
+    "tickets": [
+        {
+            "id": "5a803056-33e7-4172-9899-0d79182f1849",
+            "equipament": "Computador",
+            "description": "Computador não liga",
+            "user_name": "Samuel",
+            "status": "open",
+            "created_at": "2025-09-05T11:59:04.441Z",
+            "updated_at": "2025-09-05T11:59:04.441Z"
+        },
+        {
+            "id": "122f2e3a-0f1b-489b-ac70-2c286cdcb283",
+            "equipament": "Mouse",
+            "description": "Duplo click no mouse",
+            "user_name": "Samuel",
+            "status": "open",
+            "created_at": "2025-09-05T12:12:31.456Z",
+            "updated_at": "2025-09-05T12:12:31.456Z"
+        }
+    ]
+}

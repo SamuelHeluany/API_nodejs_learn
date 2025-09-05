@@ -42,4 +42,9 @@ export class Database {
         // passa o perist para persistir e salvar os dados que cadastrou
         this.#persist()
     }
+
+    select(table) {
+        let data = this.#database[table] ?? []
+        return data
+    }
 }
