@@ -1,5 +1,6 @@
 import { routes } from "../routes/index.js";
 import { Database } from "../database/database.js";
+import { extractQueryParams } from "../utils/extractQueryParams.js";
 
 // database instanciado para que todas as rotas usem a mesma ref e mesma instancia
 const database = new Database()
@@ -12,6 +13,11 @@ export function routeHandler(req,res) {
     })
 
     if(route) {
+        const routeParams = req.url.match(route.path)
+
+        const { query } = routeParams.groups
+
+        req.query = query ? extractQueryParams(query) : {}
         // se o metodo e o path estiverem ok, ele executa o controller
         // ** DEPOIS DE CRIAR O ARQUIVO database.js **
         // adicionar o database tambem no controller

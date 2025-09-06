@@ -10,16 +10,16 @@ export class Database {
     constructor() {
         // fs para ler o arquivo passando o endereço e o encondig
         fs.readFile(DATABASE_PATH, "utf8")
-        // depois que der tudo certo, recupera os dados pelo data,
-        // pega os dados e converte de texto para json passando o conteudo
-        // para o banco de dados
-        .then((data) => {
+            // depois que der tudo certo, recupera os dados pelo data,
+            // pega os dados e converte de texto para json passando o conteudo
+            // para o banco de dados
+            .then((data) => {
                 this.#database = JSON.parse(data)
                 // Se não conseguir ler, provavelmente ele n existe e passa
                 // o persist()
             }).catch(() => {
                 this.#persist()
-             })
+            })
     }
     // esse metodo escreve o arquivo e passa o endereço e converte o JSON
     // pra texto e passa para o banco
@@ -27,10 +27,10 @@ export class Database {
         fs.writeFile(DATABASE_PATH, JSON.stringify(this.#database))
     }
     // o insert recebe a tabela e os dados que vão ser inseridos
-    insert(table, data) { 
+    insert(table, data) {
         // usa o metodo isArray(se é array) e verifica se existe a tabela
         // dentro do database, ele devolve verdadeiro
-        if(Array.isArray(this.#database[table])) {
+        if (Array.isArray(this.#database[table])) {
             // ele insere os dados(data) dentro da tabela que está dentro
             // do database
             this.#database[table].push(data)
@@ -43,8 +43,16 @@ export class Database {
         this.#persist()
     }
 
-    select(table) {
+    select(table, filters) {
         let data = this.#database[table] ?? []
+
+        if (filters) {
+            data = data.filter((row) => {
+                return Object.entries(filters).some(([key, value]) => {
+                    return row[key].toLowerCase().includes(value.toLowerCase())
+                })
+            })
+        }
         return data
     }
 }
