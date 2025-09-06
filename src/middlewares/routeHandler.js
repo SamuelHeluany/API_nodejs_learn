@@ -8,7 +8,7 @@ export function routeHandler(req,res) {
     // Usa o routes para percorrer com o find para encontrar a rota
     const route = routes.find((route) => {
         // verifica se o metodo e o path la dentro estão de acordo
-        return route.method === req.method && route.path === req.url
+        return route.method === req.method && route.path.test(req.url)
     })
 
     if(route) {
