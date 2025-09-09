@@ -1,4 +1,5 @@
 import { create } from "../controllers/tickets/create.js"
+import { deleteTicket } from "../controllers/tickets/delete.js"
 import { index } from "../controllers/tickets/index.js"
 import { update } from "../controllers/tickets/update.js"
 import { updateStatus } from "../controllers/tickets/updateStatus.js"
@@ -28,5 +29,11 @@ export const tickets = [
         path: "/tickets/:id/close",
         // aqui passado a função updateStatus que foi criada no controller
         controller: updateStatus,      
+    },
+    {
+        method: "DELETE",
+        path: "/tickets/:id",
+        // aqui passado a função updateStatus que foi criada no controller
+        controller: deleteTicket,      
     }
 ]
