@@ -76,6 +76,5 @@ export class Database {
         // passa o perist para persistir e salvar os dados que atualizou
             this.#persist()
         }
-        console.log(rowIndex)
     }
 }
