@@ -14,9 +14,10 @@ export function routeHandler(req,res) {
 
     if(route) {
         const routeParams = req.url.match(route.path)
-
-        const { query } = routeParams.groups
-
+        // passa os parametros atuais
+        const { query, ...params } = routeParams.groups
+        // pega os parametros da req
+        req.params = params
         req.query = query ? extractQueryParams(query) : {}
         // se o metodo e o path estiverem ok, ele executa o controller
         // ** DEPOIS DE CRIAR O ARQUIVO database.js **

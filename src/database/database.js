@@ -55,4 +55,27 @@ export class Database {
         }
         return data
     }
+
+    // update recebe tabela, id e conteudo
+    update(table, id, data) {
+        // aqui compara se o id do database é o mesmo passado na URL
+        const rowIndex = this.#database[table].findIndex((row) =>
+            row.id === id
+        )
+        // Caso não existir o id passado, retorna -1.. por isso a codição
+        // > -1
+        if(rowIndex > -1) {
+            // se for > -1 pega a tabela e o id
+            this.#database[table][rowIndex] = {
+                // passa a tabela e o id atual
+                ...this.#database[table][rowIndex],
+                // e o data sobrescreve o data atual
+                ...data
+            }
+            
+        // passa o perist para persistir e salvar os dados que atualizou
+            this.#persist()
+        }
+        console.log(rowIndex)
+    }
 }
